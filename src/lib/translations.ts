@@ -94,22 +94,22 @@ const en = {
   },
   privacyPolicy: {
     title: "Privacy Policy",
-    lastUpdated: "Last updated: March 16, 2026",
+    lastUpdated: "Last updated: December 2, 2026",
     sections: [
       {
         title: "Overview",
         content:
-          "This Privacy Policy applies to the Coding Fantasy mobile game and its companion web pages, including the Privacy Policy and Delete Account pages. Coding Fantasy is a fantasy-themed educational game that stores account, gameplay, and purchase-related data so the app can authenticate players, preserve progress, and provide account management features.",
+          "This Privacy Policy applies to the Coding Fantasy mobile game and its companion web pages, including the Privacy Policy and Delete Account pages. Coding Fantasy is a fantasy-themed educational game that teaches programming to children aged 5 to 15. It stores account, learning progress, gameplay, and purchase-related data so the app can authenticate players, preserve progress, provide AI learning helpers, and offer parents tools to follow their child's learning.",
       },
       {
         title: "Information We Collect",
         content:
-          "Depending on how you use the service, we may collect your email address, Google account profile information that you authorize during sign-in, your username, avatar URL, equipped character selection, level, EXP, coins, story completion records, quiz results, badge unlocks, boss completion records, daily quest progress, leaderboard-related profile data, and coin purchase claim records such as product ID, order ID, purchase token, purchase state, and related timestamps.",
+          "Depending on how the service is used, we may collect: (1) account data such as the email address and basic Google or Apple account profile information authorized during sign-in, username, and avatar URL; (2) gameplay and learning data such as equipped character, level, EXP, coins, energy balance, story, quiz, and boss completion records, badge unlocks, daily quest progress, learning progress per concept, and leaderboard-related profile data; (3) content sent to AI features, such as questions typed in the app and code written during exercises; (4) purchase and subscription records such as product ID, order ID, purchase token, purchase state, subscription plan and status, and related timestamps; (5) requests made through the \"Ask a Parent\" feature; and (6) device and advertising data, namely the Advertising ID and ad interaction data processed by Google AdMob, and records of ads shown in the app (ad type and time).",
       },
       {
         title: "How We Use Information",
         content:
-          "We use this information to sign you in, create and maintain your player profile, save gameplay progress, calculate level and reward changes, unlock badges, maintain leaderboard data, verify eligible coin purchases, support the Delete Account flow, and operate the Coding Fantasy experience across the mobile app and related web pages.",
+          "We use this information to sign the player in, create and maintain the player profile, save learning and gameplay progress, calculate level, reward, and energy changes, unlock badges, maintain leaderboard data, provide AI tutor, dialogue, practice, and parent report features, verify purchases and subscriptions, show child-safe ads to free-tier players, send optional local play reminders, support the Delete Account flow, prevent fraud and abuse, and operate the Coding Fantasy experience across the mobile app and related web pages.",
       },
       {
         title: "Authentication and Google Sign-In",
@@ -127,19 +127,34 @@ const en = {
           "The service stores gameplay-related records so your account can keep track of progression and rewards. This includes profile progression such as level, EXP, and coins, as well as level-node completions, story rewards, quiz rewards, boss rewards, badge unlocks, daily quest status, and leaderboard-related profile fields such as username, avatar URL, and level.",
       },
       {
-        title: "In-App Purchases",
+        title: "AI Learning Features",
         content:
-          "On Android, Coding Fantasy supports optional coin purchases through Google Play Billing. The current implementation verifies purchase data through a Supabase Edge Function that communicates with the Google Play Developer API before awarding coins. We may store product identifiers, order identifiers, purchase tokens, package names, purchase state, awarded coin amounts, and related timestamps. We do not process or store your payment card details directly.",
+          "Coding Fantasy offers AI-powered learning helpers, including an AI tutor, story dialogue, generated practice questions, and a learning report for parents. When these features are used, the question or code the player enters, together with the related lesson topic, is sent through our Supabase server to an AI model provider (NetraRuntime, which serves a DeepSeek language model) to generate a response. We do not send the player's name, email address, or account identifier to the AI provider. Before anything is sent, inputs are checked by a child-safety filter that blocks off-topic or inappropriate content, and the AI is instructed to answer only about learning and coding in a child-appropriate way. We do not store the text of AI conversations in our database; we only keep usage counts (such as the number of tokens used) to manage energy and quotas. Generated parent reports are saved so parents can view them again in the Parent Area.",
+      },
+      {
+        title: "In-App Purchases and Subscriptions",
+        content:
+          "Coding Fantasy offers optional purchases through Google Play Billing on Android and the App Store on iOS: coin packs, energy top-ups, level unlocks, and the monthly Medium and Star subscriptions. Purchases and subscriptions are placed behind a parental gate so that a parent or guardian completes them. Before granting items, our Supabase Edge Functions verify each purchase with the Google Play Developer API or the App Store Server API. We may store product identifiers, order identifiers, purchase tokens, package names, purchase state, subscription plan and status, awarded coin or energy amounts, and related timestamps. We do not process or store payment card details; payments are handled entirely by Google Play or the App Store. Subscriptions can be managed or cancelled at any time from the Google Play or App Store subscription settings.",
+      },
+      {
+        title: "Advertising",
+        content:
+          "Free-tier players may see ads served by Google AdMob, such as a banner ad and optional rewarded ads. Ads are not shown to Medium or Star subscribers, or to players who have removed ads. Because Coding Fantasy is directed at children, every ad request is marked as child-directed (tag for child-directed treatment) and limited to content rated G (suitable for general audiences). This means personalized advertising, interest-based targeting, and remarketing are disabled, and Google AdMob only serves non-personalized, family-safe ads in accordance with the Google Play Families Policy. To serve ads, measure ad delivery, and prevent ad fraud, the Google Mobile Ads SDK may process the device's Advertising ID, IP address, and ad interaction data under Google's policies. We also record the type and time of ads shown in the app for internal analytics. You can reset or delete the Advertising ID at any time in your device's Android settings.",
+      },
+      {
+        title: "Notifications",
+        content:
+          "Coding Fantasy can send local play reminder notifications at 7 PM device time on days the app has not been opened, at most once per day and for up to one week. These reminders are scheduled on the device only; no personal data is sent to a server to create them. The app asks for notification permission first, and reminders can be turned off at any time in the in-app Settings or in the device's notification settings.",
       },
       {
         title: "Third-Party Services",
         content:
-          "The current implementation relies primarily on Google services for sign-in and Google Play purchase processing, and on Supabase for authentication, storage, database operations, and server-side functions. We do not sell your personal data. We only share data with service providers when it is necessary to operate the app, process sign-in, verify purchases, or support account-related features.",
+          "Coding Fantasy uses the following service providers: Supabase (authentication, database storage, and server-side functions); Google Sign-In and Sign in with Apple (sign-in); Google Play Billing and the App Store (payments and purchase verification); Google AdMob (child-directed ads for the free tier); and NetraRuntime with a DeepSeek language model (AI learning features). Each provider only receives the data needed for its function and processes it under its own privacy policy. We do not sell personal data, and we do not share it with third parties for their own advertising or marketing purposes.",
       },
       {
         title: "Account Deletion",
         content:
-          "You can request account deletion through the Delete Account page on the Coding Fantasy web companion. The current delete-account function is designed to remove the authenticated account and related records including the profile, gameplay progress records, badge unlocks, daily quest progress, and coin purchase claim records associated with that user, then delete the authentication account itself.",
+          "You can request account deletion inside the app or through the Delete Account page on the Coding Fantasy web companion. The delete-account function removes the authenticated account and related records associated with that user, including the profile, learning and gameplay progress, badge unlocks, daily quest progress, energy and AI usage records, subscription and purchase claim records, Ask a Parent requests, parent reports, and ad records, then deletes the authentication account itself. Data stored only on the device, such as reminder settings, is removed when the app is uninstalled.",
       },
       {
         title: "Data Retention",
@@ -154,7 +169,7 @@ const en = {
       {
         title: "Children's Privacy",
         content:
-          "Coding Fantasy is intended for a general audience interested in learning programming. If you believe personal information has been provided to us by a child in a way that should be removed or reviewed, please contact us using the address below so we can assess the request.",
+          "Coding Fantasy is designed for children aged 5 to 15 and follows the Google Play Families Policy. We aim to comply with applicable children's privacy laws, such as the U.S. Children's Online Privacy Protection Act (COPPA). We collect only the data needed to run the game and its learning features, as described in this policy. Ads are child-directed, non-personalized, and limited to family-safe content. AI features use a child-safety filter and never receive the child's name or email address. Purchases, subscriptions, account deletion, external links, and the Parent Area are protected by a parental gate, and we encourage children to sign in with the help of a parent or guardian. In the Parent Area, parents can review their child's learning progress and reports, respond to Ask a Parent requests, and manage energy and subscriptions. Parents can delete the child's account and data at any time from the in-app Settings or the Delete Account page. If you are a parent or guardian and believe your child has provided personal information that should be reviewed or deleted, please contact us at the address below and we will act on the request promptly.",
       },
       {
         title: "Contact Information",
@@ -354,22 +369,22 @@ const id: typeof en = {
   },
   privacyPolicy: {
     title: "Kebijakan Privasi",
-    lastUpdated: "Terakhir diperbarui: 16 Maret 2026",
+    lastUpdated: "Terakhir diperbarui: 2 Desember 2026",
     sections: [
       {
         title: "Gambaran Umum",
         content:
-          "Kebijakan Privasi ini berlaku untuk game mobile Coding Fantasy dan halaman web pendukungnya, termasuk halaman Kebijakan Privasi dan Hapus Akun. Coding Fantasy adalah game edukasi bertema fantasi yang menyimpan data akun, progres permainan, dan data terkait pembelian agar aplikasi dapat mengautentikasi pemain, menjaga progres, dan menyediakan fitur pengelolaan akun.",
+          "Kebijakan Privasi ini berlaku untuk game mobile Coding Fantasy dan halaman web pendukungnya, termasuk halaman Kebijakan Privasi dan Hapus Akun. Coding Fantasy adalah game edukasi bertema fantasi yang mengajarkan pemrograman kepada anak usia 5 sampai 15 tahun. Aplikasi menyimpan data akun, progres belajar, progres permainan, dan data terkait pembelian agar dapat mengautentikasi pemain, menjaga progres, menyediakan fitur bantuan belajar berbasis AI, dan memberi orang tua sarana untuk memantau belajar anak.",
       },
       {
         title: "Informasi yang Kami Kumpulkan",
         content:
-          "Tergantung cara Anda menggunakan layanan, kami dapat mengumpulkan alamat email, informasi profil akun Google yang Anda izinkan saat sign-in, username, URL avatar, pilihan karakter yang digunakan, level, EXP, coin, riwayat penyelesaian story, hasil kuis, badge yang terbuka, riwayat penyelesaian boss, progres daily quest, data profil terkait leaderboard, serta catatan klaim pembelian coin seperti product ID, order ID, purchase token, status pembelian, dan timestamp terkait.",
+          "Tergantung cara layanan digunakan, kami dapat mengumpulkan: (1) data akun seperti alamat email dan informasi profil dasar akun Google atau Apple yang diizinkan saat sign-in, username, dan URL avatar; (2) data permainan dan belajar seperti karakter yang digunakan, level, EXP, coin, saldo energi, riwayat penyelesaian story, kuis, dan boss, badge yang terbuka, progres daily quest, progres belajar per konsep, dan data profil terkait leaderboard; (3) konten yang dikirim ke fitur AI, seperti pertanyaan yang diketik di aplikasi dan kode yang ditulis saat latihan; (4) catatan pembelian dan langganan seperti product ID, order ID, purchase token, status pembelian, paket dan status langganan, serta timestamp terkait; (5) permintaan yang dikirim melalui fitur \"Minta ke Ayah/Bunda\"; dan (6) data perangkat dan iklan, yaitu Advertising ID dan data interaksi iklan yang diproses Google AdMob, serta catatan iklan yang ditampilkan di aplikasi (jenis dan waktu iklan).",
       },
       {
         title: "Cara Kami Menggunakan Informasi",
         content:
-          "Kami menggunakan informasi ini untuk melakukan sign-in, membuat dan memelihara profil pemain, menyimpan progres permainan, menghitung perubahan level dan reward, membuka badge, mengelola data leaderboard, memverifikasi pembelian coin yang valid, mendukung alur Hapus Akun, dan menjalankan pengalaman Coding Fantasy di aplikasi mobile dan halaman web terkait.",
+          "Kami menggunakan informasi ini untuk melakukan sign-in, membuat dan memelihara profil pemain, menyimpan progres belajar dan permainan, menghitung perubahan level, reward, dan energi, membuka badge, mengelola data leaderboard, menyediakan fitur AI tutor, dialog, latihan soal, dan rapor untuk orang tua, memverifikasi pembelian dan langganan, menampilkan iklan yang aman untuk anak kepada pemain tier gratis, mengirim pengingat bermain lokal yang bersifat opsional, mendukung alur Hapus Akun, mencegah penipuan dan penyalahgunaan, serta menjalankan pengalaman Coding Fantasy di aplikasi mobile dan halaman web terkait.",
       },
       {
         title: "Autentikasi dan Google Sign-In",
@@ -387,19 +402,34 @@ const id: typeof en = {
           "Layanan ini menyimpan catatan gameplay agar akun Anda dapat melacak progres dan reward. Ini mencakup progres profil seperti level, EXP, dan coin, serta penyelesaian level-node, reward story, reward kuis, reward boss, badge unlock, status daily quest, dan field profil terkait leaderboard seperti username, avatar URL, dan level.",
       },
       {
-        title: "Pembelian Dalam Aplikasi",
+        title: "Fitur Belajar Berbasis AI",
         content:
-          "Di Android, Coding Fantasy mendukung pembelian coin opsional melalui Google Play Billing. Implementasi saat ini memverifikasi data pembelian melalui Supabase Edge Function yang berkomunikasi dengan Google Play Developer API sebelum coin diberikan. Kami dapat menyimpan product identifier, order identifier, purchase token, package name, purchase state, jumlah coin yang diberikan, dan timestamp terkait. Kami tidak memproses atau menyimpan detail kartu pembayaran Anda secara langsung.",
+          "Coding Fantasy menyediakan fitur bantuan belajar berbasis AI, yaitu AI tutor, dialog cerita, latihan soal yang dibuat AI, dan rapor belajar untuk orang tua. Saat fitur ini digunakan, pertanyaan atau kode yang dimasukkan pemain beserta topik pelajaran terkait dikirim melalui server Supabase kami ke penyedia model AI (NetraRuntime, yang menjalankan model bahasa DeepSeek) untuk menghasilkan jawaban. Kami tidak mengirim nama, alamat email, atau ID akun pemain ke penyedia AI. Sebelum dikirim, input diperiksa oleh filter keamanan anak yang memblokir konten di luar topik atau tidak pantas, dan AI diinstruksikan untuk hanya menjawab seputar belajar dan coding dengan cara yang sesuai untuk anak. Kami tidak menyimpan isi percakapan AI di database kami; kami hanya mencatat jumlah penggunaan (misalnya jumlah token) untuk mengelola energi dan kuota. Rapor untuk orang tua yang sudah dibuat akan disimpan agar dapat dilihat kembali di Area Orang Tua.",
+      },
+      {
+        title: "Pembelian Dalam Aplikasi dan Langganan",
+        content:
+          "Coding Fantasy menyediakan pembelian opsional melalui Google Play Billing di Android dan App Store di iOS, yaitu paket coin, top-up energi, buka level, serta langganan bulanan Medium dan Star. Pembelian dan langganan dilindungi gerbang orang tua (parental gate) agar diselesaikan oleh orang tua atau wali. Sebelum item diberikan, Supabase Edge Function kami memverifikasi setiap pembelian ke Google Play Developer API atau App Store Server API. Kami dapat menyimpan product identifier, order identifier, purchase token, package name, status pembelian, paket dan status langganan, jumlah coin atau energi yang diberikan, dan timestamp terkait. Kami tidak memproses atau menyimpan detail kartu pembayaran; pembayaran sepenuhnya ditangani oleh Google Play atau App Store. Langganan dapat dikelola atau dibatalkan kapan saja melalui pengaturan langganan Google Play atau App Store.",
+      },
+      {
+        title: "Iklan",
+        content:
+          "Pemain tier gratis dapat melihat iklan dari Google AdMob, seperti iklan banner dan iklan berhadiah (rewarded) yang bersifat opsional. Iklan tidak ditampilkan kepada pelanggan Medium atau Star, atau kepada pemain yang sudah menghilangkan iklan. Karena Coding Fantasy ditujukan untuk anak, setiap permintaan iklan ditandai sebagai ditujukan untuk anak (tag for child-directed treatment) dan dibatasi pada konten berperingkat G (sesuai untuk semua umur). Artinya, iklan yang dipersonalisasi, penargetan berdasarkan minat, dan remarketing dinonaktifkan, sehingga Google AdMob hanya menayangkan iklan non-personal yang aman untuk keluarga sesuai Kebijakan Families Google Play. Untuk menayangkan iklan, mengukur penayangan, dan mencegah penipuan iklan, Google Mobile Ads SDK dapat memproses Advertising ID perangkat, alamat IP, dan data interaksi iklan sesuai kebijakan Google. Kami juga mencatat jenis dan waktu iklan yang ditampilkan di aplikasi untuk analitik internal. Anda dapat mereset atau menghapus Advertising ID kapan saja di pengaturan Android perangkat Anda.",
+      },
+      {
+        title: "Notifikasi",
+        content:
+          "Coding Fantasy dapat mengirim notifikasi pengingat bermain secara lokal pada pukul 19.00 waktu perangkat di hari-hari ketika aplikasi belum dibuka, maksimal sekali sehari dan paling lama selama satu minggu. Pengingat ini dijadwalkan hanya di perangkat; tidak ada data pribadi yang dikirim ke server untuk membuatnya. Aplikasi meminta izin notifikasi terlebih dahulu, dan pengingat dapat dimatikan kapan saja di menu Pengaturan aplikasi atau di pengaturan notifikasi perangkat.",
       },
       {
         title: "Layanan Pihak Ketiga",
         content:
-          "Implementasi saat ini terutama bergantung pada layanan Google untuk sign-in dan pemrosesan pembelian Google Play, serta Supabase untuk autentikasi, penyimpanan, operasi database, dan fungsi sisi server. Kami tidak menjual data pribadi Anda. Kami hanya membagikan data kepada penyedia layanan jika diperlukan untuk menjalankan aplikasi, memproses sign-in, memverifikasi pembelian, atau mendukung fitur terkait akun.",
+          "Coding Fantasy menggunakan penyedia layanan berikut: Supabase (autentikasi, penyimpanan database, dan fungsi sisi server); Google Sign-In dan Sign in with Apple (sign-in); Google Play Billing dan App Store (pembayaran dan verifikasi pembelian); Google AdMob (iklan yang ditujukan untuk anak pada tier gratis); serta NetraRuntime dengan model bahasa DeepSeek (fitur belajar berbasis AI). Setiap penyedia hanya menerima data yang diperlukan untuk fungsinya dan memprosesnya sesuai kebijakan privasinya masing-masing. Kami tidak menjual data pribadi, dan tidak membagikannya kepada pihak ketiga untuk keperluan iklan atau pemasaran mereka sendiri.",
       },
       {
         title: "Penghapusan Akun",
         content:
-          "Anda dapat meminta penghapusan akun melalui halaman Hapus Akun pada web pendamping Coding Fantasy. Fungsi delete-account saat ini dirancang untuk menghapus akun yang sudah terautentikasi beserta data terkait, termasuk profil, catatan progres gameplay, badge unlock, progres daily quest, dan catatan klaim pembelian coin yang terkait dengan user tersebut, lalu menghapus akun autentikasinya.",
+          "Anda dapat meminta penghapusan akun di dalam aplikasi atau melalui halaman Hapus Akun pada web pendamping Coding Fantasy. Fungsi delete-account menghapus akun yang sudah terautentikasi beserta data terkait milik user tersebut, termasuk profil, progres belajar dan permainan, badge unlock, progres daily quest, catatan energi dan penggunaan AI, catatan langganan dan klaim pembelian, permintaan \"Minta ke Ayah/Bunda\", rapor orang tua, dan catatan iklan, lalu menghapus akun autentikasinya. Data yang hanya tersimpan di perangkat, seperti pengaturan pengingat, akan terhapus saat aplikasi di-uninstall.",
       },
       {
         title: "Retensi Data",
@@ -414,7 +444,7 @@ const id: typeof en = {
       {
         title: "Privasi Anak",
         content:
-          "Coding Fantasy ditujukan untuk audiens umum yang tertarik mempelajari pemrograman. Jika Anda meyakini ada informasi pribadi yang diberikan oleh anak dengan cara yang perlu ditinjau atau dihapus, silakan hubungi kami melalui alamat di bawah agar kami dapat menilai permintaan tersebut.",
+          "Coding Fantasy dirancang untuk anak usia 5 sampai 15 tahun dan mengikuti Kebijakan Families Google Play. Kami berupaya mematuhi hukum perlindungan privasi anak yang berlaku, seperti Children's Online Privacy Protection Act (COPPA) di Amerika Serikat. Kami hanya mengumpulkan data yang diperlukan untuk menjalankan game dan fitur belajarnya, sebagaimana dijelaskan dalam kebijakan ini. Iklan ditandai untuk anak, tidak dipersonalisasi, dan dibatasi pada konten yang aman untuk keluarga. Fitur AI menggunakan filter keamanan anak dan tidak pernah menerima nama atau alamat email anak. Pembelian, langganan, penghapusan akun, tautan ke luar aplikasi, dan Area Orang Tua dilindungi gerbang orang tua (parental gate), dan kami menganjurkan anak melakukan sign-in dengan bantuan orang tua atau wali. Di Area Orang Tua, orang tua dapat melihat progres dan rapor belajar anak, menanggapi permintaan \"Minta ke Ayah/Bunda\", serta mengelola energi dan langganan. Orang tua dapat menghapus akun dan data anak kapan saja melalui menu Pengaturan di aplikasi atau halaman Hapus Akun. Jika Anda orang tua atau wali dan meyakini anak Anda telah memberikan informasi pribadi yang perlu ditinjau atau dihapus, silakan hubungi kami melalui alamat di bawah dan kami akan segera menindaklanjuti permintaan tersebut.",
       },
       {
         title: "Informasi Kontak",
